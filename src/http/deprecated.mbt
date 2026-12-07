@@ -234,7 +234,13 @@ pub extend RequestMethod with Eq::{not_equal, equal}
 ///|
 #deprecated
 #doc(hidden)
-pub extend RequestMethod with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend RequestMethod with Compare::{
+  lt as op_lt,
+  le as op_le,
+  ge as op_ge,
+  compare,
+  gt as op_gt,
+}
 
 ///|
 #deprecated
@@ -294,7 +300,13 @@ pub extend Protocol with Eq::{not_equal, equal}
 ///|
 #deprecated
 #doc(hidden)
-pub extend Protocol with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Protocol with Compare::{
+  lt as op_lt,
+  le as op_le,
+  ge as op_ge,
+  compare,
+  gt as op_gt,
+}
 
 ///|
 #deprecated
