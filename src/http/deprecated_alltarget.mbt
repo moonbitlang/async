@@ -26,11 +26,11 @@ pub extend CaseInsensitiveString with Eq::{not_equal, equal}
 #deprecated
 #doc(hidden)
 pub extend CaseInsensitiveString with Compare::{
-  op_lt,
-  op_le,
-  op_ge,
+  lt as op_lt,
+  le as op_le,
+  ge as op_ge,
   compare,
-  op_gt,
+  gt as op_gt,
 }
 
 ///|
