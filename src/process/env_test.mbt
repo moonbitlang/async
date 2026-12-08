@@ -63,6 +63,17 @@ async test "set_env no inherit" {
 }
 
 ///|
+async test "set_env empty no inherit" {
+  let test_prog = dump_env_prog.wait()
+  @async.with_task_group() <| group => {
+    let (r, w) = @process.read_from_process()
+    defer r.close()
+    let _ = @process.spawn(group, test_prog, [], stdout=w, inherit_env=false)
+    inspect(r.read_all().text().replace_all(old="\r\n", new="\n"), content="")
+  }
+}
+
+///|
 async test "set_env override" {
   let name = "VAR_TO_OVERRIDE"
   @env.set_env_var(name, "old_value")
