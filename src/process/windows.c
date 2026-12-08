@@ -57,6 +57,10 @@ LPWCH moonbitlang_async_allocate_env_block(int32_t size) {
      So always allocate at least two characters here. */
   size = size == 0 ? 1 : size;
   LPWCH env_block = (LPWCH)malloc((size + 1) * sizeof(WCHAR));
+  // An empty environment block is never written to afterwards,
+  // so terminate it here.
+  env_block[0] = 0;
+  env_block[1] = 0;
   return env_block;
 }
 
