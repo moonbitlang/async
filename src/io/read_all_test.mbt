@@ -49,3 +49,11 @@ async test "read_all large data" {
     inspect(r.read_all().binary().length(), content="4097")
   }
 }
+
+///|
+async test "read_all preserves multiple prefixes in order" {
+  let r = @io.MemoryReader(w => w.write(b"de"))
+  defer r.close()
+  let data = @io.read_all(r, prefix_list=[b"ab"[:], b"c"[:]])
+  assert_eq(data, b"abcde")
+}
