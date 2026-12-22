@@ -190,7 +190,7 @@ pub async fn[R : Reader] read_all(
   let total_size = prefix_len + buffer_list.length() * chunk_size + offset
   let result = FixedArray::make(total_size, b'0')
   for prefix in prefix_list; len = 0; len = len + prefix.length() {
-    result.blit_from_bytesview(0, prefix)
+    result.blit_from_bytesview(len, prefix)
   }
   for i, buf in buffer_list {
     result.unsafe_blit(prefix_len + i * chunk_size, buf, 0, chunk_size)
