@@ -14,8 +14,8 @@
 
 ///|
 struct Timer {
-  timer_id : Int32
   expire_time : Int64
+  timer_id : Int32
   callback : () -> Unit
 }
 
