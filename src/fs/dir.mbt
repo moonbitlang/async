@@ -209,8 +209,8 @@ fn validate_relative_open_filename(
       }
     }
   }
-  for i, c in path.code_units(); component_start = 0 {
-    match c {
+  for i in 0..<path.length(); component_start = 0 {
+    match path.code_unit_at(i) {
       '/' => ()
       '\\' if @event_loop.platform is Windows => ()
       _ => continue

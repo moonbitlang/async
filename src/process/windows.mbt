@@ -91,7 +91,7 @@ fn StringBuilder::write_arg_with_windows_escape(
   // Do not add double quotes if it is unnecessary to do so.
   // This help with simple cases when the program is not using C argv syntax,
   // such as `rundll32.exe`.
-  let need_quote = for char in arg.code_units() {
+  let need_quote = for char in arg.code_unit_iter() {
     if char is (' ' | '\t' | '"' | 0) {
       break true
     }
