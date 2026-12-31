@@ -42,7 +42,7 @@ let forbidden_headers : Set[CaseInsensitiveString] = Set::from_array([
 
 ///|
 fn sanitize_header_value(s : StringView) -> StringView {
-  for c in s.code_units(); crlf_count = 0 {
+  for c in s.code_unit_iter(); crlf_count = 0 {
     if c is ('\r' | '\n') {
       continue crlf_count + 1
     }

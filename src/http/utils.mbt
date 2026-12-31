@@ -29,7 +29,7 @@ fn encode_int(value : Int32, base~ : Int32) -> Bytes {
 }
 
 ///|
-fn is_token_char(c : UInt16) -> Bool {
+fn is_token_char(c : Char) -> Bool {
   match c {
     'A'..<='Z' => true
     'a'..<='z' => true
@@ -54,21 +54,17 @@ fn is_token_char(c : UInt16) -> Bool {
 }
 
 ///|
-fn is_VCHAR(c : UInt16) -> Bool {
-  c is (0x21..<=0x7E | ' ' | '\t' | 0x80..<=0xFF)
+fn is_VCHAR(c : Char) -> Bool {
+  c is ('!'..<='~' | ' ' | '\t' | '\u0080'..<='\u00FF')
 }
 
 ///|
 fn is_valid_http_header_field_name(name : StringView) -> Bool {
-  for c in name.code_units() {
-    guard is_token_char(c) else { return false }
-  } nobreak {
-    name.length() > 0
-  }
+  !name.is_empty() && name.all(is_token_char)
 }
 
 ///|
-fn trim_OWS(input : ArrayView[UInt16]) -> ArrayView[UInt16] {
+fn trim_OWS(input : StringView) -> StringView {
   for input = input {
     match input {
       [' ' | '\t', .. rest] => continue rest
@@ -78,7 +74,7 @@ fn trim_OWS(input : ArrayView[UInt16]) -> ArrayView[UInt16] {
 }
 
 ///|
-fn validate_token(input : ArrayView[UInt16]) -> ArrayView[UInt16] raise {
+fn validate_token(input : StringView) -> StringView raise {
   guard input is [first, .. input] && is_token_char(first) else {
     raise BadRequest
   }
@@ -91,12 +87,12 @@ fn validate_token(input : ArrayView[UInt16]) -> ArrayView[UInt16] raise {
 
 ///|
 /// Validate a quoted string, `input` should not contain the first character
-fn validate_quoted_string(input : ArrayView[UInt16]) -> ArrayView[UInt16] raise {
+fn validate_quoted_string(input : StringView) -> StringView raise {
   for input = input; input is [first, .. rest]; input = rest {
     match first {
       '\\' => {
         guard rest is [next, .. rest] else { raise BadRequest }
-        guard is_VCHAR(next.to_int().to_uint16()) else { raise BadRequest }
+        guard is_VCHAR(next) else { raise BadRequest }
         continue rest
       }
       '"' => break rest
@@ -110,7 +106,7 @@ fn validate_quoted_string(input : ArrayView[UInt16]) -> ArrayView[UInt16] raise 
 
 ///|
 fn validate_chunk_extension(extension : StringView) -> Unit raise {
-  guard extension.code_units() is [';', .. start] else { raise BadRequest }
+  guard extension is [';', .. start] else { raise BadRequest }
   for rest = start {
     let rest = trim_OWS(rest)
     let rest = validate_token(rest)
